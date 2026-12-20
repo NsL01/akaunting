@@ -57,7 +57,7 @@
                                 </x-slot>
                             </x-table.th>
 
-                            <x-table.th class="w-3/12" hidden-mobile>
+                            <x-table.th class="w-2/12" hidden-mobile>
                                 <x-sortablelink column="category.name" title="{{ trans_choice('general.categories', 1) }}" />
                             </x-table.th>
 
@@ -65,7 +65,11 @@
                                 {{ trans_choice('general.taxes', 2) }}
                             </x-table.th>
 
-                            <x-table.th class="w-6/12 sm:w-3/12" kind="amount">
+                            <x-table.th class="w-2/12" kind="amount" hidden-mobile>
+                                {{ trans('items.margin') }}
+                            </x-table.th>
+
+                            <x-table.th class="w-6/12 sm:w-2/12" kind="amount">
                                 <x-slot name="first">
                                     <x-sortablelink column="sale_price" title="{{ trans('items.sale_price') }}" />
                                 </x-slot>
@@ -96,7 +100,7 @@
                                     </x-slot>
                                 </x-table.td>
 
-                                <x-table.td class="w-3/12" hidden-mobile>
+                                <x-table.td class="w-2/12" hidden-mobile>
                                     <div class="flex items-center">
                                         <x-index.category :model="$item->category" />
                                     </div>
@@ -114,7 +118,20 @@
                                     @endif
                                 </x-table.td>
 
-                                <x-table.td class="w-6/12 sm:w-3/12" kind="amount">
+                                <x-table.td class="w-2/12" kind="amount" hidden-mobile>
+                                    @if ($item->sale_price && $item->purchase_price)
+                                        <x-slot name="first">
+                                            <x-money :amount="$item->sale_price - $item->purchase_price" />
+                                        </x-slot>
+                                        <x-slot name="second">
+                                            {{ round(($item->sale_price - $item->purchase_price) / $item->sale_price * 100, 1) }}%
+                                        </x-slot>
+                                    @else
+                                        <x-empty-data />
+                                    @endif
+                                </x-table.td>
+
+                                <x-table.td class="w-6/12 sm:w-2/12" kind="amount">
                                     <x-slot name="first">
                                         @if ($item->sale_price)
                                             <x-money :amount="$item->sale_price" />
