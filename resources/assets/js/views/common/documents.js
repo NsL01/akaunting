@@ -340,8 +340,11 @@ const app = new Vue({
                         total_discount += (item_discounted_total / 100) * global_discount;
                         item_discounted_total -= (item_discounted_total / 100) * global_discount;
                     } else {
-                        total_discount += (items_amount[index] / (items_amount['total'] / 100)) * (global_discount / 100);
-                        item_discounted_total -= (items_amount[index] / (items_amount['total'] / 100)) * (global_discount / 100);
+                        // Each line takes its share of a fixed discount, in proportion to its amount.
+                        let share = (items_amount[index] / items_amount['total']) * (global_discount / 100);
+
+                        total_discount += share;
+                        item_discounted_total -= share;
                     }
                 }
 
